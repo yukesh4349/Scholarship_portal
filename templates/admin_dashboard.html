@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid fade-in">
+  <div class="card">
+    <h2 style="margin-top:0;">Admin Dashboard</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3 style="margin-top:0;">Users</h3>
+        <table class="table">
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+          <tbody>
+            {% for u in users %}
+            <tr>
+              <td>{{ u.name }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.role }}</td>
+              <td>
+                {% if u.role != 'reviewer' %}
+                  <form method="post" action="{{ url_for('promote_reviewer', user_id=u._id) }}">
+                    <button class="btn" type="submit">Make Reviewer</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Applications</h3>
+        <table class="table">
+          <thead><tr><th>ID</th><th>Applicant</th><th>Scholarship</th><th>Status</th><th>Score</th><th>Assign</th><th>Decide</th></tr></thead>
+          <tbody>
+            {% for a in applications %}
+              <tr>
+                <td>{{ a._id }}</td>
+                <td>{{ a.user_name }}</td>
+                <td>{{ a.category }} — {{ a.subcategory }}</td>
+                <td>{{ a.status }}</td>
+                <td>{% if a.score is not none %}{{ a.score }}{% else %}-{% endif %}</td>
+                <td>
+                  <form method="post" action="{{ url_for('assign_reviewer', app_id=a._id) }}">
+                    <select name="reviewer_email">
+                      {% for r in reviewers %}
+                        <option value="{{ r.email }}">{{ r.name }} ({{ r.email }})</option>
+                      {% endfor %}
+                    </select>
+                    <button class="btn" type="submit">Assign</button>
+                  </form>
+                </td>
+                <td>
+                  <form method="post" action="{{ url_for('decide_application', app_id=a._id) }}">
+                    <select name="decision">
+                      <option value="Approved">Approve</option>
+                      <option value="Rejected">Reject</option>
+                    </select>
+                    <button class="btn success" type="submit">Send</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

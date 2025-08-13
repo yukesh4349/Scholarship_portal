@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+  <div class="card fade-in">
+    <h2 style="margin-top:0;">Confirm Application</h2>
+    <p>Name: <strong>{{ user.name }}</strong></p>
+    <p>Email: <strong>{{ user.email }}</strong></p>
+    <p>Scholarship: <strong>{{ category }} — {{ subcategory }}</strong></p>
+    {% if certificate_preview %}
+      <p>Certificate Preview:</p>
+      {% if certificate_is_image %}
+        <img class="img-preview" src="{{ certificate_preview }}" />
+      {% else %}
+        <p class="muted">PDF uploaded: {{ certificate_filename }}</p>
+      {% endif %}
+    {% else %}
+      <p class="muted">No certificate uploaded yet. <a href="{{ url_for('upload_certificate') }}">Upload now</a>.</p>
+    {% endif %}
+    <form method="post">
+      <input type="hidden" name="category" value="{{ category }}">
+      <input type="hidden" name="subcategory" value="{{ subcategory }}">
+      <button class="btn success" type="submit">Submit Application</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card fade-in">
+  <h2 style="margin-top:0;">Reviewer Dashboard</h2>
+  {% if assignments %}
+  <table class="table">
+    <thead><tr><th>App ID</th><th>Candidate</th><th>Scholarship</th><th>Certificate</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for a in assignments %}
+      <tr>
+        <td>{{ a._id }}</td>
+        <td>{{ a.user_name }}<br><span class="muted">{{ a.user_email }}</span></td>
+        <td>{{ a.category }} — {{ a.subcategory }}</td>
+        <td>
+          {% if a.certificate_filename %}
+            <a href="{{ url_for('download_certificate', filename=a.certificate_filename) }}" target="_blank">View</a>
+          {% else %}
+            <span class="muted">No file</span>
+          {% endif %}
+        </td>
+        <td>
+          <form method="post" action="{{ url_for('score_application', app_id=a._id) }}">
+            <input class="input" type="number" min="0" max="100" name="score" placeholder="Score /100" required>
+            <input class="input" name="comment" placeholder="Comment" required>
+            <button class="btn success" type="submit">Submit Score</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No assignments yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

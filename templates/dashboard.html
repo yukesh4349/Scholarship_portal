@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid grid-2 fade-in">
+  <div class="card">
+    <h2 style="margin-top:0;">Welcome, {{ user.name }}</h2>
+    <p class="muted">Email: {{ user.email }} • Phone: {{ user.phone }}</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a class="btn success" href="{{ url_for('upload_certificate') }}">Upload Certificate</a>
+      <a class="btn secondary" href="{{ url_for('choose_category') }}">Choose Scholarship</a>
+      {% if user.role == 'reviewer' %}
+        <a class="btn" href="{{ url_for('reviewer_dashboard') }}">Reviewer Dashboard</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">Previous Year Achievements</h3>
+    <ul>
+      <li>Top 1% Academic Merit — 40 awards</li>
+      <li>Sports Excellence Gold — 22 awards</li>
+      <li>Innovation Clubs Grant — 15 awards</li>
+    </ul>
+  </div>
+</div>
+
+{% if applications %}
+<div class="card fade-in" style="margin-top:18px;">
+  <h3 style="margin-top:0;">Your Applications</h3>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Track</th><th>Subtype</th><th>Status</th><th>Score</th></tr></thead>
+    <tbody>
+      {% for a in applications %}
+        <tr>
+          <td>{{ a._id }}</td>
+          <td>{{ a.category }}</td>
+          <td>{{ a.subcategory }}</td>
+          <td>{{ a.status }}</td>
+          <td>{% if a.score is not none %}{{ a.score }}{% else %}-{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

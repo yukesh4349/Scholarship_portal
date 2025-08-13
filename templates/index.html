@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero fade-in">
+  <div>
+    <div class="badge">🎓 Apply smarter • Seamless reviews</div>
+    <h1 style="font-size:40px; margin:14px 0 8px;">Scholarships, done right.</h1>
+    <p class="muted">A single, professional portal for students to submit certificates, pick scholarships, and track decisions. Reviewers score. Admins decide. Everyone stays informed.</p>
+    <div style="margin-top:16px; display:flex; gap:12px;">
+      <a class="btn pulse" href="#auth">Get Started</a>
+      <a class="btn secondary" href="{{ url_for('admin_login') }}">Admin Login</a>
+    </div>
+    <div class="grid grid-3" style="margin-top:24px;">
+      <div class="card"><div class="kpi">3</div><div class="muted">Tracks: Academic • Sports • Clubs</div></div>
+      <div class="card"><div class="kpi">2-step</div><div class="muted">Upload & Confirm</div></div>
+      <div class="card"><div class="kpi">Live</div><div class="muted">Reviewer scoring workflow</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">Previous Year Achievements</h3>
+    <ul>
+      <li>National Robotics Club Grant — 15 awardees</li>
+      <li>State Sports Excellence — 22 awardees</li>
+      <li>Academic Merit Elite — 40 awardees</li>
+    </ul>
+    <p class="muted">Sign in to view your personalized stats.</p>
+  </div>
+</div>
+
+<div id="auth" class="grid grid-2 fade-in">
+  <div class="card">
+    <h2 style="margin-top:0;">Student Register</h2>
+    <form method="post" action="{{ url_for('register') }}">
+      <label>Name</label>
+      <input class="input" name="name" required>
+      <label>Phone Number</label>
+      <input class="input" name="phone" required>
+      <label>Email</label>
+      <input class="input" type="email" name="email" required>
+      <label>Password</label>
+      <input class="input" type="password" name="password" required>
+      <button class="btn success" type="submit">Create Account</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0;">Student Login</h2>
+    <form method="post" action="{{ url_for('login') }}">
+      <label>Email</label>
+      <input class="input" type="email" name="email" required>
+      <label>Password</label>
+      <input class="input" type="password" name="password" required>
+      <button class="btn" type="submit">Login</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid grid-3 fade-in">
+  <a class="card" href="{{ url_for('choose_subcategory', category='Academic') }}">
+    <h2>🎓 Academic</h2>
+    <p class="muted">Merit-based, need-based, research grants.</p>
+  </a>
+  <a class="card" href="{{ url_for('choose_subcategory', category='Sports') }}">
+    <h2>🏅 Sports</h2>
+    <p class="muted">Athletics, team sports, individual excellence.</p>
+  </a>
+  <a class="card" href="{{ url_for('choose_subcategory', category='Clubs') }}">
+    <h2>🤝 Clubs</h2>
+    <p class="muted">Robotics, Cultural, NSS, Debate and more.</p>
+  </a>
+</div>
+{% endblock %}

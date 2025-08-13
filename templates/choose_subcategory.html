@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card fade-in">
+  <h2 style="margin-top:0;">{{ category }} Scholarships</h2>
+  <div class="grid grid-3">
+    {% for s in subcategories %}
+      <a class="card" href="{{ url_for('confirm_application', category=category, subcategory=s) }}">
+        <strong>{{ s }}</strong>
+        <p class="muted">Apply with your uploaded certificate.</p>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
